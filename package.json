@@ -1,0 +1,77 @@
+{
+  "name": "fahhh-by-harsh-agarwal",
+  "displayName": "FAHHH! Error Sound by Harsh Agarwal",
+  "description": "Plays the iconic FAHHH sound whenever an error or problem appears in your terminal or problems panel 🔊",
+  "version": "1.0.0",
+  "publisher": "harshagarwal",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "icon": "faahicon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/fahhh-error-sound"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "fahhh.testSound",
+        "title": "FAHHH: Test Error Sound"
+      },
+      {
+        "command": "fahhh.toggleSound",
+        "title": "FAHHH: Toggle Sound On/Off"
+      }
+    ],
+    "configuration": {
+      "title": "FAHHH Error Sound",
+      "properties": {
+        "fahhh.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable the FAHHH error sound"
+        },
+        "fahhh.volume": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Volume of the FAHHH sound (0.0 to 1.0)"
+        },
+        "fahhh.triggerOnDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when new errors appear in the Problems panel"
+        },
+        "fahhh.triggerOnTerminalOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play sound when error keywords appear in terminal output"
+        },
+        "fahhh.cooldownMs": {
+          "type": "number",
+          "default": 2000,
+          "description": "Minimum milliseconds between sound plays (prevents spam)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.9.3"
+  }
+}
